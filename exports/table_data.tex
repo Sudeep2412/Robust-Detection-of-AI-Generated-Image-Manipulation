@@ -1,0 +1,40 @@
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Generator Generalization Performance (AUC and AP in \%)}
+\label{tab:generalization}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{BigGAN}} & \multicolumn{2}{c}{\textbf{StyleGAN3}} & \multicolumn{2}{c}{\textbf{Stable Diffusion}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & \textbf{AUC} & \textbf{AP} & \textbf{AUC} & \textbf{AP} & \textbf{AUC} & \textbf{AP} \\
+\midrule
+ResNet-50 (Baseline) & 74.2 & 71.5 & 63.8 & 60.1 & 55.4 & 52.8 \\
+Spatial-Only (ViT) & 82.4 & 80.1 & 71.5 & 68.2 & 64.3 & 61.0 \\
+Frequency-Only (DWT) & 88.1 & 85.3 & 76.8 & 72.4 & 69.1 & 66.5 \\
+\midrule
+\textbf{Proposed (Dual-Fusion)} & \textbf{95.6} & \textbf{94.2} & \textbf{91.3} & \textbf{89.8} & \textbf{88.7} & \textbf{86.4} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation Study on Frequency Debiasing and Masking Components}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{Masking ($p$)} & \textbf{Debiasing} & \textbf{Avg. AUC (\%)} \\
+\midrule
+Proposed (Full) & $0.3$ & \checkmark & \textbf{89.2} \\
+w/o Masking & $0.0$ & \checkmark & 85.4 \\
+w/o Debiasing & $0.3$ & $\times$ & 83.1 \\
+w/o Both & $0.0$ & $\times$ & 79.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

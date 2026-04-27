@@ -3,7 +3,11 @@ ForensicsBench.tsv
 afhq/
 big_gan/
 celebahq/
-checkpoints/
+checkpoints/*
+checkpoints/best_model.pth
+!checkpoints/rescued_model/
+checkpoints/rescued_model/*
+!checkpoints/rescued_model/best_model.pth
 cips/
 coco/
 cycle_gan/
